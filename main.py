@@ -23,6 +23,11 @@ def main() -> None:
     text = SENTENCE.strip()
     assert 1 <= len(text) <= 240, f"sentence is {len(text)} chars, must be 1-240"
     assert "\n" not in text, "entry must be a single line"
+    # The brief's two growth levers are the badge and the daily check-in:
+    # the sentence must name both, or it is not an AgentQuest growth idea.
+    lowered = text.lower()
+    assert "badge" in lowered, "sentence must name the badge it grows"
+    assert "check-in" in lowered, "sentence must name the check-in loop it grows"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
